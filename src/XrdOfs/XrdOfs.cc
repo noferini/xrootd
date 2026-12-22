@@ -104,6 +104,7 @@
 #include <attr/xattr.h>
 
 #include <gpfs.h>
+using namespace std;
 // End F. Noferini added
 
 #ifdef AIX
@@ -688,7 +689,7 @@ int XrdOfsFile::open(const char          *path,      // In
    }
    
    /* generate temporary file with unique name containing the file to be recalled */
-   ::sprintf(s,"%s%s/%s.%d.XXXXXXXX",ent->mnt_dir,yamssDmRecallPath,hname,getpid());
+   ::snprintf(s, MAXPATHLEN, "%s%s/%s.%d.XXXXXXXX", ent->mnt_dir, yamssDmRecallPath, hname, getpid());
    if((fd=::mkstemp(s))<0) {
      cerr << "Something weird, cannot generate temporary file " << s << " for file " << gpfslocalpath << endl;
      return SFS_ERROR;

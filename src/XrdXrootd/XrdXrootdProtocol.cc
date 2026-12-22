@@ -810,6 +810,14 @@ int XrdXrootdProtocol::StatGen(struct stat &buf, char *xxBuff, int xxLen,
            {if (buf.st_rdev & XRDSFS_OFFLINE)  flags |= kXR_offline;
             if (buf.st_rdev & XRDSFS_HASBKUP)  flags |= kXR_bkpexist;
            }
+        /* GPFS/TSM: rileva stub tramite st_blocks F. Noferini*/
+        if (buf.st_blocks * 512 < buf.st_size) {
+            flags |= kXR_offline;
+            flags |= kXR_bkpexist;
+            flags &= ~kXR_readable;
+            flags &= ~kXR_writable;
+        }
+        /* End F. Noferini*/
        }
         if ((fsFeatures & XrdSfs::hasCACH) != 0 && buf.st_atime != 0)
                                                flags |= kXR_cachersp; 
